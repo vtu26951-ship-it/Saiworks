@@ -1,0 +1,12 @@
+node_modules/
+.env
+.env.local
+.env.*.local
+api/config.php
+*.log
+npm-debug.log*
+.codex-pydeps/
+uploads/designs/*
+!uploads/designs/.gitkeep
+uploads/orders/*
+!uploads/orders/.gitkeep

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stitch Atelier | Sign Up</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/auth.css">
+  <link rel="stylesheet" href="assets/premium-motion.css">
+</head>
+<body>
+  <main class="auth-shell">
+    <section class="auth-brand-panel">
+      <a class="auth-logo" href="index.html">Stitch</a>
+      <div class="auth-copy">
+        <h1>Create your atelier account.</h1>
+        <p>Staff can view the catalog and operations. Admin accounts can add new server-stored designs.</p>
+      </div>
+      <p class="auth-switch"><a href="index.html">Back to dashboard</a></p>
+    </section>
+    <section class="auth-form-panel">
+      <div class="auth-card premium-reveal is-visible">
+        <h2>Sign Up</h2>
+        <p>Create a secure Stitch account.</p>
+        <form class="auth-form" data-auth-form="signup">
+          <label>
+            Name
+            <input name="name" autocomplete="name" required>
+          </label>
+          <label>
+            Email
+            <input name="email" type="email" autocomplete="email" required>
+          </label>
+          <label>
+            Password
+            <input name="password" type="password" autocomplete="new-password" minlength="6" required>
+          </label>
+          <label>
+            Account Type
+            <select name="role">
+              <option value="staff">Staff</option>
+              <option value="admin">Admin</option>
+            </select>
+          </label>
+          <label>
+            Admin Invite Code
+            <input name="adminCode" autocomplete="off" placeholder="Required only for admin">
+          </label>
+          <p class="auth-error" data-auth-error></p>
+          <button class="auth-submit" type="submit">Create Account</button>
+        </form>
+        <p class="auth-switch">Already have an account? <a href="login.html">Login</a></p>
+      </div>
+    </section>
+  </main>
+  <script src="assets/auth.js"></script>
+  <script src="assets/premium-motion.js"></script>
+</body>
+</html>

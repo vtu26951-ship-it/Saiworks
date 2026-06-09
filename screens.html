@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stitch Atelier | Boutique Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif:wght@600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --surface: #fbf9f1;
+      --surface-low: #f5f4ec;
+      --surface-card: #ffffff;
+      --primary: #103713;
+      --secondary: #426915;
+      --moss: #628b35;
+      --outline: #c2c9bd;
+      --text: #1b1c17;
+      --muted: #424940;
+      --linen: #e2dbd0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--surface);
+      color: var(--text);
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .material-symbols-outlined {
+      font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+      line-height: 1;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 18px clamp(18px, 4vw, 42px);
+      background: rgba(251, 249, 241, 0.92);
+      border-bottom: 1px solid var(--outline);
+      backdrop-filter: blur(12px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--primary);
+      font-family: "Noto Serif", Georgia, serif;
+      font-size: 25px;
+      font-weight: 700;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fffdf5;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .top-actions a {
+      padding: 9px 14px;
+      border-radius: 8px;
+    }
+
+    .top-actions a:last-child {
+      background: var(--moss);
+      color: #fffdf5;
+    }
+
+    main {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 42px 0 56px;
+    }
+
+    .intro {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.95fr);
+      gap: clamp(24px, 4vw, 48px);
+      align-items: end;
+      margin-bottom: 34px;
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--secondary);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      color: var(--primary);
+      font-family: "Noto Serif", Georgia, serif;
+      font-size: clamp(34px, 5vw, 58px);
+      line-height: 1.08;
+      letter-spacing: 0;
+    }
+
+    .intro p:last-child {
+      margin: 0;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.65;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+
+    .metric {
+      padding: 18px;
+      border: 1px solid var(--outline);
+      border-radius: 14px;
+      background: var(--surface-card);
+      box-shadow: 0 4px 12px rgba(16, 55, 19, 0.04);
+    }
+
+    .metric strong {
+      display: block;
+      color: var(--primary);
+      font-family: "Noto Serif", Georgia, serif;
+      font-size: 30px;
+      line-height: 1;
+    }
+
+    .metric span {
+      display: block;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .screen-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .screen-card {
+      overflow: hidden;
+      border: 1px solid var(--outline);
+      border-radius: 16px;
+      background: var(--surface-card);
+      box-shadow: 0 4px 12px rgba(16, 55, 19, 0.04);
+      transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .screen-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--moss);
+      box-shadow: 0 12px 24px rgba(16, 55, 19, 0.08);
+    }
+
+    .screen-shot {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      background: var(--surface-low);
+      border-bottom: 1px solid var(--linen);
+    }
+
+    .screen-body {
+      display: grid;
+      gap: 12px;
+      padding: 18px;
+    }
+
+    .screen-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    h2 {
+      margin: 0;
+      color: var(--primary);
+      font-family: "Noto Serif", Georgia, serif;
+      font-size: 21px;
+      line-height: 1.25;
+    }
+
+    .screen-body p {
+      min-height: 44px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .open {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: fit-content;
+      padding: 10px 13px;
+      border: 1px solid var(--outline);
+      border-radius: 8px;
+      color: var(--primary);
+      font-size: 14px;
+      font-weight: 700;
+      transition: background 180ms ease, color 180ms ease;
+    }
+
+    .screen-card:hover .open {
+      background: var(--moss);
+      color: #fffdf5;
+      border-color: var(--moss);
+    }
+
+    @media (max-width: 920px) {
+      .intro {
+        grid-template-columns: 1fr;
+      }
+
+      .screen-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .top-actions {
+        width: 100%;
+      }
+
+      .top-actions a {
+        flex: 1;
+        text-align: center;
+      }
+
+      .metrics,
+      .screen-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="assets/premium-motion.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Stitch Atelier home">
+      <span class="brand-mark material-symbols-outlined">styler</span>
+      <span>Stitch Atelier</span>
+    </a>
+    <nav class="top-actions" aria-label="Primary">
+      <a href="stitch_order_dashboard/code.html">Dashboard</a>
+      <a href="stitch_customer_details/code.html">Open App</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro">
+      <div>
+        <p class="eyebrow">Boutique Management System</p>
+        <h1>Tailored operations for a premium atelier.</h1>
+      </div>
+      <p>Recreated from the supplied ZIP as a navigable static system. Each module keeps the original Tailored Excellence visual direction and opens as its own full screen.</p>
+    </section>
+
+    <section class="metrics" aria-label="System summary">
+      <div class="metric">
+        <strong>6</strong>
+        <span>Operational screens</span>
+      </div>
+      <div class="metric">
+        <strong>148</strong>
+        <span>Sample orders tracked</span>
+      </div>
+      <div class="metric">
+        <strong>1</strong>
+        <span>Shared atelier design language</span>
+      </div>
+    </section>
+
+    <section class="screen-grid" aria-label="Application screens">
+      <a class="screen-card" href="stitch_order_dashboard/code.html">
+        <img class="screen-shot" src="stitch_order_dashboard/screen.png" alt="Order dashboard preview">
+        <div class="screen-body">
+          <div class="screen-title">
+            <h2>Order Dashboard</h2>
+            <span class="material-symbols-outlined">dashboard</span>
+          </div>
+          <p>Overview cards, order search, status filtering, and active customer order tiles.</p>
+          <span class="open">Open screen <span class="material-symbols-outlined">arrow_forward</span></span>
+        </div>
+      </a>
+
+      <a class="screen-card" href="stitch_customer_details/code.html">
+        <img class="screen-shot" src="stitch_customer_details/screen.png" alt="Customer details preview">
+        <div class="screen-body">
+          <div class="screen-title">
+            <h2>Customer Details</h2>
+            <span class="material-symbols-outlined">badge</span>
+          </div>
+          <p>Customer profile, payment summary, tailor notes, design preview, and milestones.</p>
+          <span class="open">Open screen <span class="material-symbols-outlined">arrow_forward</span></span>
+        </div>
+      </a>
+
+      <a class="screen-card" href="stitch_working_count/code.html">
+        <img class="screen-shot" src="stitch_working_count/screen.png" alt="Current working count preview">
+        <div class="screen-body">
+          <div class="screen-title">
+            <h2>Working Count</h2>
+            <span class="material-symbols-outlined">inventory_2</span>
+          </div>
+          <p>Production oversight for pending, in-progress, overdue, and completed garment types.</p>
+          <span class="open">Open screen <span class="material-symbols-outlined">arrow_forward</span></span>
+        </div>
+      </a>
+
+      <a class="screen-card" href="stitch_business_ledger/code.html">
+        <img class="screen-shot" src="stitch_business_ledger/screen.png" alt="Business ledger preview">
+        <div class="screen-body">
+          <div class="screen-title">
+            <h2>Business Ledger</h2>
+            <span class="material-symbols-outlined">menu_book</span>
+          </div>
+          <p>Client ledger workspace for searchable customer accounts and payment activity.</p>
+          <span class="open">Open screen <span class="material-symbols-outlined">arrow_forward</span></span>
+        </div>
+      </a>
+
+      <a class="screen-card" href="stitch_history_analytics/code.html">
+        <img class="screen-shot" src="stitch_history_analytics/screen.png" alt="History analytics preview">
+        <div class="screen-body">
+          <div class="screen-title">
+            <h2>History Analytics</h2>
+            <span class="material-symbols-outlined">history</span>
+          </div>
+          <p>Historical order analytics with totals, trends, delivery status, and boutique performance.</p>
+          <span class="open">Open screen <span class="material-symbols-outlined">arrow_forward</span></span>
+        </div>
+      </a>
+
+      <a class="screen-card" href="stitch_design_catalog/code.html">
+        <img class="screen-shot" src="stitch_design_catalog/screen.png" alt="Design catalog preview">
+        <div class="screen-body">
+          <div class="screen-title">
+            <h2>Design Catalog</h2>
+            <span class="material-symbols-outlined">straighten</span>
+          </div>
+          <p>Design reference catalog for boutique silhouettes, garment details, and styling records.</p>
+          <span class="open">Open screen <span class="material-symbols-outlined">arrow_forward</span></span>
+        </div>
+      </a>
+    </section>
+  </main>
+  <script src="assets/premium-motion.js"></script>
+  <script src="assets/auth-nav.js"></script>
+</body>
+</html>

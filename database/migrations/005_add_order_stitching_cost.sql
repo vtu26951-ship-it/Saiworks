@@ -1,0 +1,2 @@
+ALTER TABLE orders
+  ADD COLUMN stitching_cost DECIMAL(10,2) NOT NULL DEFAULT 0 AFTER rate;

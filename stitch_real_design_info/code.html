@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Stitch Atelier - Real Design Info</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Serif:wght@600;700&amp;display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            surface: "#fbf9f1",
+            "surface-container": "#f0eee6",
+            "surface-container-low": "#f5f4ec",
+            "surface-container-high": "#eae8e0",
+            "surface-container-lowest": "#ffffff",
+            primary: "#002104",
+            secondary: "#426915",
+            "secondary-container": "#bfee8b",
+            "on-secondary-container": "#466d1a",
+            "on-surface": "#1b1c17",
+            "on-surface-variant": "#424940",
+            "outline-variant": "#c2c9bd",
+          },
+          spacing: {
+            gutter: "24px",
+            "stack-md": "20px",
+            "section-gap": "48px",
+            "container-padding": "32px",
+          },
+          fontFamily: {
+            "body-md": ["Inter"],
+            "label-md": ["Inter"],
+            "label-sm": ["Inter"],
+            "headline-md": ["Noto Serif"],
+            "headline-lg": ["Noto Serif"],
+            "display-lg": ["Noto Serif"],
+          },
+          fontSize: {
+            "body-md": ["16px", {"lineHeight": "1.6"}],
+            "label-sm": ["12px", {"lineHeight": "1.2", "fontWeight": "700"}],
+            "label-md": ["14px", {"lineHeight": "1.4", "fontWeight": "600"}],
+            "headline-md": ["24px", {"lineHeight": "1.35", "fontWeight": "600"}],
+            "headline-lg": ["32px", {"lineHeight": "1.25", "fontWeight": "700"}],
+            "display-lg": ["48px", {"lineHeight": "1.1", "fontWeight": "700"}],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    .level-1-card {
+      background: #fff;
+      box-shadow: 0 4px 12px rgba(98, 139, 53, 0.04);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .level-1-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(98, 139, 53, 0.08);
+    }
+    .design-image { aspect-ratio: 4 / 3; }
+    .design-chip,
+    .design-count-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 0 10px;
+      border-radius: 9999px;
+      background: #f0eee6;
+      color: #426915;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .design-count-pill { background: #103713; color: #fffdf5; }
+    .design-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: grid;
+      place-items: center;
+      padding: 28px;
+      background: rgba(16, 55, 19, 0.72);
+      backdrop-filter: blur(14px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 220ms ease;
+    }
+    .design-lightbox.is-open { opacity: 1; pointer-events: auto; }
+    .design-lightbox-panel {
+      width: min(1100px, 100%);
+      max-height: 92vh;
+      overflow: hidden;
+      border: 1px solid rgba(226, 219, 208, 0.65);
+      border-radius: 18px;
+      background: #fffdf5;
+      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.28);
+    }
+    .design-lightbox-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 18px;
+      border-bottom: 1px solid #e2dbd0;
+    }
+    .design-lightbox-image {
+      display: block;
+      width: 100%;
+      max-height: calc(92vh - 78px);
+      object-fit: contain;
+      background: #f5f4ec;
+    }
+    .design-lightbox-close {
+      display: inline-grid;
+      width: 40px;
+      height: 40px;
+      place-items: center;
+      border: 1px solid #c2c9bd;
+      border-radius: 999px;
+      background: white;
+      color: #103713;
+    }
+    .admin-add-design {
+      position: fixed;
+      right: 28px;
+      bottom: 28px;
+      z-index: 120;
+      display: inline-grid;
+      width: 62px;
+      height: 62px;
+      place-items: center;
+      border: 0;
+      border-radius: 999px;
+      background: #628B35;
+      color: #fffdf5;
+      box-shadow: 0 18px 42px rgba(16, 55, 19, 0.22);
+    }
+    .design-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: rgba(16, 55, 19, 0.72);
+      backdrop-filter: blur(14px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 220ms ease;
+    }
+    .design-modal.is-open { opacity: 1; pointer-events: auto; }
+    .design-modal-panel {
+      display: flex;
+      flex-direction: column;
+      width: min(560px, 100%);
+      max-height: min(92vh, 760px);
+      border: 1px solid rgba(226, 219, 208, 0.72);
+      border-radius: 18px;
+      background: #fffdf5;
+      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.28);
+      overflow: hidden;
+    }
+    .design-modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 18px;
+      border-bottom: 1px solid #e2dbd0;
+    }
+    .design-form {
+      display: grid;
+      gap: 16px;
+      padding: 18px;
+      overflow-y: auto;
+    }
+    .design-form label {
+      display: grid;
+      gap: 7px;
+      color: #424940;
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+    .design-form input {
+      border: 1px solid #c2c9bd;
+      border-radius: 10px;
+      background: white;
+      padding: 12px 13px;
+      color: #1b1c17;
+      font-size: 15px;
+      text-transform: none;
+    }
+    .design-preview-thumb {
+      display: none;
+      width: 100%;
+      max-height: 240px;
+      object-fit: contain;
+      border: 1px solid #e2dbd0;
+      border-radius: 12px;
+      background: #f5f4ec;
+    }
+    .design-preview-thumb.has-image { display: block; }
+    .design-form-error { min-height: 20px; color: #ba1a1a; font-weight: 700; }
+    .design-form-actions { display: flex; justify-content: flex-end; gap: 10px; }
+    .design-primary-button,
+    .design-secondary-button {
+      border: 0;
+      border-radius: 10px;
+      padding: 11px 15px;
+      font-weight: 800;
+    }
+    .design-primary-button { background: #628B35; color: #fffdf5; }
+    .design-secondary-button { background: #f0eee6; color: #103713; }
+  </style>
+  <link rel="stylesheet" href="../assets/premium-motion.css">
+</head>
+<body class="font-body-md bg-surface text-on-surface min-h-screen">
+        <aside class="fixed left-0 top-0 h-full w-80 bg-surface-container-low border-r border-outline-variant z-40 hidden md:flex flex-col px-6 py-9 overflow-y-auto">
+    <div class="mb-12 flex items-start gap-5 px-5">
+      <div class="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-primary-container text-white">
+        <span class="material-symbols-outlined text-[30px]">checkroom</span>
+      </div>
+      <div class="pt-1">
+        <h2 class="font-headline-md text-[24px] leading-[1.25] font-semibold text-primary">Sai Computer<br>Embroidery Works</h2>
+        <p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-[0.16em] mt-1">V .Vijayalalitha</p>
+      </div>
+    </div>
+    <nav class="flex flex-col gap-3 flex-grow">
+      <a class="flex items-center gap-4 px-6 py-4 rounded-lg transition-all min-h-[60px] text-on-surface-variant hover:bg-surface-container-high hover:translate-x-1" href="../stitch_order_dashboard/code.html"><span class="material-symbols-outlined text-[28px]">dashboard</span><span class="font-label-md text-label-md leading-snug">Dashboard</span></a>
+      <a class="flex items-center gap-4 px-6 py-4 rounded-lg transition-all min-h-[60px] text-on-surface-variant hover:bg-surface-container-high hover:translate-x-1" href="../stitch_working_count/code.html"><span class="material-symbols-outlined text-[28px]">inventory_2</span><span class="font-label-md text-label-md leading-snug">Current Working<br>Count</span></a>
+      <a class="flex items-center gap-4 px-6 py-4 rounded-lg transition-all min-h-[60px] text-on-surface-variant hover:bg-surface-container-high hover:translate-x-1" href="../stitch_business_ledger/code.html"><span class="material-symbols-outlined text-[28px]">menu_book</span><span class="font-label-md text-label-md leading-snug">Ledger</span></a>
+      <a class="flex items-center gap-4 px-6 py-4 rounded-lg transition-all min-h-[60px] text-on-surface-variant hover:bg-surface-container-high hover:translate-x-1" href="../stitch_expenses/code.html"><span class="material-symbols-outlined text-[28px]">payments</span><span class="font-label-md text-label-md leading-snug">Expenses</span></a>
+      <a class="flex items-center gap-4 px-6 py-4 rounded-lg transition-all min-h-[60px] text-on-surface-variant hover:bg-surface-container-high hover:translate-x-1" href="../stitch_history_analytics/code.html"><span class="material-symbols-outlined text-[28px]">history</span><span class="font-label-md text-label-md leading-snug">Total History</span></a>
+      <a class="flex items-center gap-4 px-6 py-4 rounded-lg transition-all min-h-[60px] text-on-surface-variant hover:bg-surface-container-high hover:translate-x-1" href="../stitch_design_catalog/code.html"><span class="material-symbols-outlined text-[28px]">straighten</span><span class="font-label-md text-label-md leading-snug">Design Info</span></a>
+      <a class="flex items-center gap-4 px-6 py-4 rounded-lg transition-all min-h-[60px] bg-secondary-container text-on-secondary-container scale-[0.98]" href="../stitch_real_design_info/code.html"><span class="material-symbols-outlined text-[28px]">photo_library</span><span class="font-label-md text-label-md font-bold leading-snug">Real Design Info</span></a>
+    </nav>
+    <div class="border-t border-outline-variant pt-6 flex flex-col gap-3">
+      <a class="flex items-center gap-4 px-6 py-4 rounded-lg min-h-[56px] text-on-surface-variant hover:bg-surface-container-high hover:translate-x-1 transition-all" href="#"><span class="material-symbols-outlined text-[28px]">notifications</span><span class="font-label-md text-label-md">Notifications</span></a>
+      <a class="flex items-center gap-4 px-6 py-4 rounded-lg min-h-[56px] text-on-surface-variant hover:bg-surface-container-high hover:translate-x-1 transition-all" href="#"><span class="material-symbols-outlined text-[28px]">settings</span><span class="font-label-md text-label-md">Settings</span></a>
+    </div>
+  </aside>
+
+  <main class="md:ml-80 min-h-screen px-container-padding py-10">
+    <section class="mb-section-gap">
+      <p class="font-label-md text-label-md text-secondary uppercase mb-3">Folder 100</p>
+      <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+        <div>
+          <h1 class="font-display-lg text-display-lg text-primary">Real Design Info</h1>
+          <p class="font-body-md text-body-md text-on-surface-variant mt-3 max-w-2xl">Real blouse design images from the 100 folder. The design code is taken directly from each image filename.</p>
+        </div>
+        <a class="inline-flex items-center gap-2 bg-secondary text-white px-5 py-3 rounded-lg font-label-md" href="../stitch_design_catalog/code.html">
+          <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+          Design Info
+        </a>
+      </div>
+    </section>
+
+    <section class="mb-section-gap">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-center">
+        <div class="lg:col-span-7 relative">
+          <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+          <input data-real-design-search class="w-full pl-12 pr-6 py-4 rounded-xl border border-outline-variant bg-white focus:ring-2 focus:ring-primary/10 focus:border-primary transition-all font-body-md text-body-md shadow-sm" placeholder="Search by design code or file name..." type="text"/>
+        </div>
+        <div class="lg:col-span-5 grid grid-cols-2 gap-gutter">
+          <div class="level-1-card rounded-xl p-stack-md">
+            <p class="font-label-sm text-label-sm text-on-surface-variant uppercase">Real Images</p>
+            <p data-real-design-count data-live-count class="font-headline-lg text-headline-lg text-primary">...</p>
+          </div>
+          <div class="level-1-card rounded-xl p-stack-md">
+            <p class="font-label-sm text-label-sm text-on-surface-variant uppercase">Shown</p>
+            <p data-real-design-range data-live-count class="font-headline-lg text-headline-lg text-primary">...</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-stack-md">
+        <div>
+          <h2 class="font-headline-lg text-headline-lg text-primary">Real Image Catalog</h2>
+          <p class="font-body-md text-body-md text-on-surface-variant">Filename is used as the design code.</p>
+        </div>
+        <select data-real-design-sort class="bg-white border border-outline-variant rounded-lg px-4 py-2 font-label-md text-primary">
+          <option value="code">Sort by code</option>
+          <option value="name">Sort by file name</option>
+        </select>
+      </div>
+      <div data-real-design-grid class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter"></div>
+      <div class="flex justify-center mt-10">
+        <button data-real-design-load-more class="px-6 py-3 rounded-lg bg-primary text-white font-label-md">Load more designs</button>
+      </div>
+    </section>
+  </main>
+
+  <button class="admin-add-design" type="button" data-add-real-design aria-label="Add real design">
+    <span class="material-symbols-outlined">add</span>
+  </button>
+
+  <script src="../assets/real-design-catalog.js"></script>
+  <script src="../assets/premium-motion.js"></script>
+  <script src="../assets/auth-nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Total History | Stitch Atelier</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Noto+Serif:wght@600;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;family=Noto+Serif:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-high": "#eae8e0",
+                        "on-tertiary-container": "#9c968c",
+                        "primary-fixed-dim": "#a6d29f",
+                        "surface": "#fbf9f1",
+                        "error-container": "#ffdad6",
+                        "surface-tint": "#40683e",
+                        "inverse-primary": "#a6d29f",
+                        "on-tertiary-fixed": "#1e1b15",
+                        "on-background": "#1b1c17",
+                        "outline-variant": "#c2c9bd",
+                        "surface-container-highest": "#e4e3db",
+                        "on-secondary-fixed": "#0f2000",
+                        "primary-container": "#103713",
+                        "secondary-container": "#bfee8b",
+                        "surface-bright": "#fbf9f1",
+                        "on-surface-variant": "#424940",
+                        "on-tertiary-fixed-variant": "#4a463e",
+                        "primary-fixed": "#c1efba",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed-dim": "#a7d475",
+                        "error": "#ba1a1a",
+                        "surface-dim": "#dcdad2",
+                        "surface-container-low": "#f5f4ec",
+                        "primary": "#002104",
+                        "on-primary-fixed": "#002204",
+                        "tertiary-fixed-dim": "#ccc6bb",
+                        "inverse-on-surface": "#f3f1e9",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed": "#c2f18e",
+                        "on-primary-fixed-variant": "#294f28",
+                        "on-surface": "#1b1c17",
+                        "on-primary": "#ffffff",
+                        "surface-variant": "#e4e3db",
+                        "secondary": "#426915",
+                        "outline": "#72796f",
+                        "background": "#fbf9f1",
+                        "tertiary": "#1d1a14",
+                        "on-primary-container": "#77a273",
+                        "tertiary-fixed": "#e9e2d6",
+                        "surface-container": "#f0eee6",
+                        "inverse-surface": "#30312c",
+                        "on-secondary-container": "#466d1a",
+                        "on-secondary-fixed-variant": "#2d5000",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-container": "#322f28",
+                        "on-error": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "8px",
+                        "stack-md": "20px",
+                        "section-gap": "48px",
+                        "gutter": "24px",
+                        "stack-sm": "12px",
+                        "container-padding": "32px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-md": ["Noto Serif"],
+                        "display-lg": ["Noto Serif"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Noto Serif"],
+                        "label-md": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .chart-bar { transition: height 1s ease-out; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 219, 208, 0.5);
+        }
+    </style>
+  <link rel="stylesheet" href="../assets/premium-motion.css">
+</head>
+<body class="bg-surface text-on-surface font-body-md min-h-screen">
+<!-- SideNavBar -->
+      <aside class="fixed left-0 top-0 h-full w-80 bg-surface-container-low border-r border-outline-variant z-40 hidden md:flex flex-col px-6 py-9 overflow-y-auto">
+    <div class="mb-12 flex items-start gap-5 px-5">
+      <div class="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-primary-container text-white">
+        <span class="material-symbols-outlined text-[30px]">checkroom</span>
+      </div>
+      <div class="pt-1">
+        <h2 class="font-headline-md text-[24px] leading-[1.25] font-semibold text-primary">Sai Computer<br>Embroidery Works</h2>
+        <p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-[0.16em] mt-1">V .Vijayalalitha</p>
+      </div>
+    </div>
+    <nav class="flex flex-col gap-3 flex-grow">
+      <a class="flex items-center gap-4 px-6 py-4 rounded-lg transition-all min-h-[60px] text-on-surface-variant hover:bg-surface-container-high hover:translate-x-1" href="../stitch_order_dashboard/code.html"><span class="material-symbols-outlined text-[28px]">dashboard</span><span class="font-label-md text-label-md leading-snug">Dashboard</span></a>
+      <a class="flex items-center gap-4 px-6 py-4 rounded-lg transition-all min-h-[60px] text-on-surface-variant hover:bg-surface-container-high hover:translate-x-1" href="../stitch_working_count/code.html"><span class="material-symbols-outlined text-[28px]">inventory_2</span><span class="font-label-md text-label-md leading-snug">Current Working<br>Count</span></a>
+      <a class="flex items-center gap-4 px-6 py-4 rounded-lg transition-all min-h-[60px] text-on-surface-variant hover:bg-surface-container-high hover:translate-x-1" href="../stitch_business_ledger/code.html"><span class="material-symbols-outlined text-[28px]">menu_book</span><span class="font-label-md text-label-md leading-snug">Ledger</span></a>
+      <a class="flex items-center gap-4 px-6 py-4 rounded-lg transition-all min-h-[60px] text-on-surface-variant hover:bg-surface-container-high hover:translate-x-1" href="../stitch_expenses/code.html"><span class="material-symbols-outlined text-[28px]">payments</span><span class="font-label-md text-label-md leading-snug">Expenses</span></a>
+      <a class="flex items-center gap-4 px-6 py-4 rounded-lg transition-all min-h-[60px] bg-secondary-container text-on-secondary-container scale-[0.98]" href="../stitch_history_analytics/code.html"><span class="material-symbols-outlined text-[28px]">history</span><span class="font-label-md text-label-md font-bold leading-snug">Total History</span></a>
+      <a class="flex items-center gap-4 px-6 py-4 rounded-lg transition-all min-h-[60px] text-on-surface-variant hover:bg-surface-container-high hover:translate-x-1" href="../stitch_design_catalog/code.html"><span class="material-symbols-outlined text-[28px]">straighten</span><span class="font-label-md text-label-md leading-snug">Design Info</span></a>
+      <a class="flex items-center gap-4 px-6 py-4 rounded-lg transition-all min-h-[60px] text-on-surface-variant hover:bg-surface-container-high hover:translate-x-1" href="../stitch_real_design_info/code.html"><span class="material-symbols-outlined text-[28px]">photo_library</span><span class="font-label-md text-label-md leading-snug">Real Design Info</span></a>
+    </nav>
+    <div class="border-t border-outline-variant pt-6 flex flex-col gap-3">
+      <a class="flex items-center gap-4 px-6 py-4 rounded-lg min-h-[56px] text-on-surface-variant hover:bg-surface-container-high hover:translate-x-1 transition-all" href="#"><span class="material-symbols-outlined text-[28px]">notifications</span><span class="font-label-md text-label-md">Notifications</span></a>
+      <a class="flex items-center gap-4 px-6 py-4 rounded-lg min-h-[56px] text-on-surface-variant hover:bg-surface-container-high hover:translate-x-1 transition-all" href="#"><span class="material-symbols-outlined text-[28px]">settings</span><span class="font-label-md text-label-md">Settings</span></a>
+    </div>
+  </aside>
+<!-- Main Content Canvas -->
+<main class="md:ml-80 pt-10 px-container-padding pb-12 min-h-screen">
+<header class="mb-10">
+<h1 class="font-display-lg text-display-lg text-primary">Total History</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-2">Comprehensive performance tracking for blouse categories.</p>
+</header>
+<!-- Category Sections Wrapper -->
+<div class="space-y-section-gap">
+<!-- Section 1: Work Blouse History -->
+<section aria-labelledby="work-blouse-title">
+<div class="flex items-center gap-3 mb-6">
+<span class="w-2 h-8 bg-[#628B35] rounded-full"></span>
+<h2 class="font-headline-lg text-headline-lg text-[#103713]" id="work-blouse-title">Work Blouse History</h2>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Stats Cards -->
+<div class="lg:col-span-4 space-y-gutter">
+<div class="bg-surface-container-lowest p-stack-md rounded-xl shadow-[4px_12px_24px_rgba(98,139,53,0.04)] border border-outline-variant">
+<p class="font-label-md text-on-surface-variant">Total Finished Blouses</p>
+<div class="flex items-end justify-between mt-2">
+<span data-history-work-finished data-live-count class="font-display-lg text-[#103713]">...</span>
+<span class="text-[#628B35] font-label-md flex items-center mb-2">
+<span class="material-symbols-outlined text-sm">check_circle</span> Finished
+                                </span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-stack-md rounded-xl shadow-[4px_12px_24px_rgba(98,139,53,0.04)] border border-outline-variant">
+<p class="font-label-md text-on-surface-variant">Total Revenue</p>
+<div class="flex items-end justify-between mt-2">
+<span data-history-work-revenue data-live-count class="font-display-lg text-[#103713]">...</span>
+<span class="text-[#628B35] font-label-md flex items-center mb-2">
+<span class="material-symbols-outlined text-sm">payments</span> Work
+                                </span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-stack-md rounded-xl shadow-[4px_12px_24px_rgba(98,139,53,0.04)] border border-outline-variant">
+<p class="font-label-md text-on-surface-variant">Balance Amount</p>
+<div class="flex items-end justify-between mt-2">
+<span data-history-work-balance data-live-count class="font-display-lg text-[#103713]">...</span>
+<span class="text-[#628B35] font-label-md flex items-center mb-2">
+<span class="material-symbols-outlined text-sm">account_balance_wallet</span> Pending
+                                </span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-stack-md rounded-xl shadow-[4px_12px_24px_rgba(98,139,53,0.04)] border border-outline-variant">
+<p class="font-label-md text-on-surface-variant">Expenses</p>
+<div class="flex items-end justify-between mt-2">
+<span data-history-work-expenses data-live-count class="font-display-lg text-[#103713]">...</span>
+<span class="text-[#628B35] font-label-md flex items-center mb-2">
+<span class="material-symbols-outlined text-sm">receipt_long</span> Work
+                                </span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-stack-md rounded-xl shadow-[4px_12px_24px_rgba(98,139,53,0.04)] border border-outline-variant">
+<p class="font-label-md text-on-surface-variant">Profit</p>
+<div class="flex items-end justify-between mt-2">
+<span data-history-work-profit data-live-count class="font-display-lg text-[#103713]">...</span>
+<span class="text-[#628B35] font-label-md flex items-center mb-2">
+<span class="material-symbols-outlined text-sm">trending_up</span> Revenue - Expenses
+                                </span>
+</div>
+</div>
+</div>
+<!-- Work Blouse Chart Container -->
+<div class="lg:col-span-8 bg-surface-container-lowest p-stack-md rounded-xl shadow-[4px_12px_24px_rgba(98,139,53,0.04)] border border-outline-variant">
+<div class="flex justify-between items-center mb-8">
+<h3 class="font-headline-md text-[#103713]">Monthly Revenue Analysis</h3>
+<div class="flex gap-2">
+<span class="px-3 py-1 bg-surface-container-high rounded-full font-label-sm text-primary">Live</span>
+</div>
+</div>
+<!-- Simple CSS Chart -->
+<div data-history-work-chart class="h-64 flex items-end justify-between gap-4 px-4 border-b border-outline-variant pb-2">
+<div class="w-full flex items-center justify-center text-on-surface-variant font-label-md">Loading chart...</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 2: Normal Blouse History -->
+<section aria-labelledby="normal-blouse-title">
+<div class="flex items-center gap-3 mb-6">
+<span class="w-2 h-8 bg-on-tertiary-container rounded-full"></span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface" id="normal-blouse-title">Normal Blouse History</h2>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Chart Container Left (Normal Blouses) -->
+<div class="lg:col-span-8 bg-surface-container-lowest p-stack-md rounded-xl shadow-[4px_12px_24px_rgba(0,0,0,0.02)] border border-outline-variant">
+<div class="flex justify-between items-center mb-8">
+<h3 class="font-headline-md text-on-surface">Monthly Revenue Analysis</h3>
+<div class="flex gap-2">
+<span class="px-3 py-1 bg-surface-container-high rounded-full font-label-sm text-primary">Live</span>
+</div>
+</div>
+<!-- Line Chart Simulation -->
+<div data-history-normal-chart class="h-64 flex items-end justify-between gap-4 px-4 border-b border-outline-variant pb-2">
+<div class="w-full flex items-center justify-center text-on-surface-variant font-label-md">Loading chart...</div>
+</div>
+</div>
+<!-- Stats Cards Right -->
+<div class="lg:col-span-4 space-y-gutter">
+<div class="bg-surface-container p-stack-md rounded-xl border border-outline-variant">
+<p class="font-label-md text-on-surface-variant">Total Finished Blouses</p>
+<div class="flex items-end justify-between mt-2">
+<span data-history-normal-finished data-live-count class="font-display-lg text-on-surface">...</span>
+<span class="text-secondary font-label-md flex items-center mb-2">
+<span class="material-symbols-outlined text-sm">check_circle</span> Finished
+                                </span>
+</div>
+</div>
+<div class="bg-surface-container p-stack-md rounded-xl border border-outline-variant">
+<p class="font-label-md text-on-surface-variant">Total Revenue</p>
+<div class="flex items-end justify-between mt-2">
+<span data-history-normal-revenue data-live-count class="font-display-lg text-on-surface">...</span>
+<span class="text-on-error-container font-label-md flex items-center mb-2">
+<span class="material-symbols-outlined text-sm">payments</span> Normal
+                                </span>
+</div>
+</div>
+<div class="bg-surface-container p-stack-md rounded-xl border border-outline-variant">
+<p class="font-label-md text-on-surface-variant">Balance Amount</p>
+<div class="flex items-end justify-between mt-2">
+<span data-history-normal-balance data-live-count class="font-display-lg text-on-surface">...</span>
+<span class="text-on-error-container font-label-md flex items-center mb-2">
+<span class="material-symbols-outlined text-sm">account_balance_wallet</span> Pending
+                                </span>
+</div>
+</div>
+<div class="bg-surface-container p-stack-md rounded-xl border border-outline-variant">
+<p class="font-label-md text-on-surface-variant">Expenses</p>
+<div class="flex items-end justify-between mt-2">
+<span data-history-normal-expenses data-live-count class="font-display-lg text-on-surface">...</span>
+<span class="text-on-error-container font-label-md flex items-center mb-2">
+<span class="material-symbols-outlined text-sm">receipt_long</span> Normal
+                                </span>
+</div>
+</div>
+<div class="bg-surface-container p-stack-md rounded-xl border border-outline-variant">
+<p class="font-label-md text-on-surface-variant">Profit</p>
+<div class="flex items-end justify-between mt-2">
+<span data-history-normal-profit data-live-count class="font-display-lg text-on-surface">...</span>
+<span class="text-on-error-container font-label-md flex items-center mb-2">
+<span class="material-symbols-outlined text-sm">trending_up</span> Revenue - Expenses
+                                </span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Detailed Table Section -->
+<section class="mt-section-gap">
+<div class="flex justify-between items-center mb-6">
+<h2 class="font-headline-lg text-on-surface">Recent Historical Logs</h2>
+<button class="flex items-center gap-2 px-4 py-2 border border-outline rounded-lg text-on-surface hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-sm">filter_list</span>
+<span class="font-label-md">Filter Reports</span>
+</button>
+</div>
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden shadow-sm">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant">
+<th class="px-gutter py-4 font-label-sm text-[#103713]">Date</th>
+<th class="px-gutter py-4 font-label-sm text-[#103713]">Category</th>
+<th class="px-gutter py-4 font-label-sm text-[#103713]">Customer</th>
+<th class="px-gutter py-4 font-label-sm text-[#103713]">Amount</th>
+<th class="px-gutter py-4 font-label-sm text-[#103713]">Status</th>
+</tr>
+</thead>
+<tbody data-history-logs class="divide-y divide-outline-variant">
+<tr>
+<td colspan="5" class="px-gutter py-8 text-center font-body-md text-on-surface-variant">Loading history...</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+<script src="../assets/history-analytics.js"></script>
+  <script src="../assets/premium-motion.js"></script>
+  <script src="../assets/auth-nav.js"></script>
+</body></html>

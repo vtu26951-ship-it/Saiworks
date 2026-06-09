@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Stitch Atelier | Expenses Management</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            "primary-container": "#103713",
+            "surface-container-lowest": "#ffffff",
+            "on-surface-variant": "#424940",
+            "on-surface": "#1b1c17",
+            surface: "#fbf9f1",
+            secondary: "#426915",
+            primary: "#002104",
+            "on-secondary": "#ffffff",
+            "on-secondary-container": "#466d1a",
+            "outline-variant": "#c2c9bd",
+            "surface-container-low": "#f5f4ec",
+            "secondary-container": "#bfee8b",
+            "surface-container": "#f0eee6",
+            "surface-container-high": "#eae8e0",
+            error: "#ba1a1a",
+          },
+          borderRadius: { "2xl": "16px" },
+          spacing: { "stack-md": "20px", "container-padding": "32px", "section-gap": "48px", gutter: "24px" },
+          fontFamily: { "headline-lg": ["Noto Serif"], "body-md": ["Inter"], "headline-md": ["Noto Serif"], "display-lg": ["Noto Serif"], "label-md": ["Inter"], "label-sm": ["Inter"] },
+          fontSize: {
+            "label-sm": ["12px", {"lineHeight": "1.2", "fontWeight": "700"}],
+            "label-md": ["14px", {"lineHeight": "1.4", "fontWeight": "600"}],
+            "body-md": ["16px", {"lineHeight": "1.6"}],
+            "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+            "display-lg": ["48px", {"lineHeight": "1.1", "fontWeight": "700"}],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body { background-color: #fffdf5; -webkit-font-smoothing: antialiased; }
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    .luxury-shadow { box-shadow: 0 4px 12px rgba(16, 55, 19, 0.04); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+  </style>
+  <link rel="stylesheet" href="../assets/premium-motion.css">
+</head>
+<body class="font-body-md text-on-surface">
+        <aside class="fixed left-0 top-0 h-full w-80 bg-surface-container-low border-r border-outline-variant z-40 hidden md:flex flex-col px-6 py-9 overflow-y-auto">
+    <div class="mb-12 flex items-start gap-5 px-5">
+      <div class="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-primary-container text-white">
+        <span class="material-symbols-outlined text-[30px]">checkroom</span>
+      </div>
+      <div class="pt-1">
+        <h2 class="font-headline-md text-[24px] leading-[1.25] font-semibold text-primary">Sai Computer<br>Embroidery Works</h2>
+        <p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-[0.16em] mt-1">V .Vijayalalitha</p>
+      </div>
+    </div>
+    <nav class="flex flex-col gap-3 flex-grow">
+      <a class="flex items-center gap-4 px-6 py-4 rounded-lg transition-all min-h-[60px] text-on-surface-variant hover:bg-surface-container-high hover:translate-x-1" href="../stitch_order_dashboard/code.html"><span class="material-symbols-outlined text-[28px]">dashboard</span><span class="font-label-md text-label-md leading-snug">Dashboard</span></a>
+      <a class="flex items-center gap-4 px-6 py-4 rounded-lg transition-all min-h-[60px] text-on-surface-variant hover:bg-surface-container-high hover:translate-x-1" href="../stitch_working_count/code.html"><span class="material-symbols-outlined text-[28px]">inventory_2</span><span class="font-label-md text-label-md leading-snug">Current Working<br>Count</span></a>
+      <a class="flex items-center gap-4 px-6 py-4 rounded-lg transition-all min-h-[60px] text-on-surface-variant hover:bg-surface-container-high hover:translate-x-1" href="../stitch_business_ledger/code.html"><span class="material-symbols-outlined text-[28px]">menu_book</span><span class="font-label-md text-label-md leading-snug">Ledger</span></a>
+      <a class="flex items-center gap-4 px-6 py-4 rounded-lg transition-all min-h-[60px] bg-secondary-container text-on-secondary-container scale-[0.98]" href="../stitch_expenses/code.html"><span class="material-symbols-outlined text-[28px]">payments</span><span class="font-label-md text-label-md font-bold leading-snug">Expenses</span></a>
+      <a class="flex items-center gap-4 px-6 py-4 rounded-lg transition-all min-h-[60px] text-on-surface-variant hover:bg-surface-container-high hover:translate-x-1" href="../stitch_history_analytics/code.html"><span class="material-symbols-outlined text-[28px]">history</span><span class="font-label-md text-label-md leading-snug">Total History</span></a>
+      <a class="flex items-center gap-4 px-6 py-4 rounded-lg transition-all min-h-[60px] text-on-surface-variant hover:bg-surface-container-high hover:translate-x-1" href="../stitch_design_catalog/code.html"><span class="material-symbols-outlined text-[28px]">straighten</span><span class="font-label-md text-label-md leading-snug">Design Info</span></a>
+      <a class="flex items-center gap-4 px-6 py-4 rounded-lg transition-all min-h-[60px] text-on-surface-variant hover:bg-surface-container-high hover:translate-x-1" href="../stitch_real_design_info/code.html"><span class="material-symbols-outlined text-[28px]">photo_library</span><span class="font-label-md text-label-md leading-snug">Real Design Info</span></a>
+    </nav>
+    <div class="border-t border-outline-variant pt-6 flex flex-col gap-3">
+      <a class="flex items-center gap-4 px-6 py-4 rounded-lg min-h-[56px] text-on-surface-variant hover:bg-surface-container-high hover:translate-x-1 transition-all" href="#"><span class="material-symbols-outlined text-[28px]">notifications</span><span class="font-label-md text-label-md">Notifications</span></a>
+      <a class="flex items-center gap-4 px-6 py-4 rounded-lg min-h-[56px] text-on-surface-variant hover:bg-surface-container-high hover:translate-x-1 transition-all" href="#"><span class="material-symbols-outlined text-[28px]">settings</span><span class="font-label-md text-label-md">Settings</span></a>
+    </div>
+  </aside>
+
+  <div class="md:ml-80 flex flex-col min-h-screen">
+    <header class="sticky top-0 w-full z-50 flex justify-between items-center px-container-padding py-4 bg-surface/80 backdrop-blur-md border-b border-outline-variant">
+      <div class="flex items-center gap-4">
+        <h2 class="font-headline-md text-headline-md font-bold text-primary">Expenses Overview</h2>
+      </div>
+      <div class="hidden sm:flex items-center gap-2 px-4 py-2 bg-surface-container rounded-full border border-outline-variant">
+        <span class="material-symbols-outlined text-on-surface-variant text-[20px]">search</span>
+        <input data-expense-search class="bg-transparent border-none focus:ring-0 text-label-md w-48" placeholder="Search records..." type="text"/>
+      </div>
+    </header>
+
+    <main class="p-container-padding max-w-[1440px] mx-auto w-full space-y-section-gap">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+        <div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-gutter">
+          <div class="bg-surface-container-lowest p-stack-md rounded-2xl luxury-shadow border border-outline-variant flex flex-col justify-between">
+            <div>
+              <p class="font-label-md text-on-surface-variant uppercase tracking-wider mb-2">Total Expenses</p>
+              <h3 data-expense-total data-live-count class="font-display-lg text-display-lg text-primary-container">...</h3>
+            </div>
+            <div class="flex items-center gap-2 mt-4 text-secondary">
+              <span class="material-symbols-outlined">receipt_long</span>
+              <span data-expense-record-count class="font-label-sm">0 verified records</span>
+            </div>
+          </div>
+          <div class="bg-surface-container-lowest p-stack-md rounded-2xl luxury-shadow border border-outline-variant flex flex-col justify-between">
+            <div>
+              <p class="font-label-md text-on-surface-variant uppercase tracking-wider mb-2">Current Month</p>
+              <h3 data-expense-month data-live-count class="font-display-lg text-display-lg text-secondary">...</h3>
+            </div>
+            <div class="flex items-center gap-2 mt-4 text-on-surface-variant">
+              <span class="material-symbols-outlined">calendar_today</span>
+              <span data-expense-month-count class="font-label-sm">0 transactions this month</span>
+            </div>
+          </div>
+          <div class="md:col-span-2 grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div class="bg-white p-4 rounded-xl border border-outline-variant/50"><p class="text-xs text-on-surface-variant uppercase font-bold">Highest</p><p data-expense-highest class="font-headline-md text-primary">...</p></div>
+            <div class="bg-white p-4 rounded-xl border border-outline-variant/50"><p class="text-xs text-on-surface-variant uppercase font-bold">Lowest</p><p data-expense-lowest class="font-headline-md text-primary">...</p></div>
+            <div class="bg-white p-4 rounded-xl border border-outline-variant/50"><p class="text-xs text-on-surface-variant uppercase font-bold">Average</p><p data-expense-average class="font-headline-md text-primary">...</p></div>
+            <div class="bg-white p-4 rounded-xl border border-outline-variant/50"><p class="text-xs text-on-surface-variant uppercase font-bold">Top Category</p><p data-expense-top-category class="font-headline-md text-secondary">...</p></div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4">
+          <div class="bg-white p-stack-md rounded-2xl luxury-shadow border border-outline-variant h-full">
+            <div class="flex items-center gap-2 mb-6">
+              <span class="material-symbols-outlined text-primary">add_circle</span>
+              <h4 data-expense-form-title class="font-headline-md text-headline-md text-primary">Add New Expense</h4>
+            </div>
+            <form data-expense-form class="space-y-4">
+              <input name="id" type="hidden"/>
+              <div>
+                <label class="block font-label-sm text-on-surface-variant mb-1">Expense Name</label>
+                <input name="expenseName" required class="w-full rounded-lg border-outline-variant focus:border-secondary focus:ring-secondary/20 bg-surface-container-lowest" placeholder="e.g. Italian Silk Bolt" type="text"/>
+              </div>
+              <div>
+                <label class="block font-label-sm text-on-surface-variant mb-1">Blouse Type</label>
+                <select name="blouseType" class="w-full rounded-lg border-outline-variant focus:border-secondary focus:ring-secondary/20 bg-surface-container-lowest">
+                  <option>Work Blouse</option>
+                  <option>Normal Blouse</option>
+                </select>
+              </div>
+              <div class="grid grid-cols-2 gap-4">
+                <div>
+                  <label class="block font-label-sm text-on-surface-variant mb-1">Cost</label>
+                  <input name="cost" required class="w-full rounded-lg border-outline-variant focus:border-secondary focus:ring-secondary/20 bg-surface-container-lowest" placeholder="0.00" type="number" min="1" step="1"/>
+                </div>
+                <div>
+                  <label class="block font-label-sm text-on-surface-variant mb-1">Date</label>
+                  <input name="expenseDate" required class="w-full rounded-lg border-outline-variant focus:border-secondary focus:ring-secondary/20 bg-surface-container-lowest" type="date"/>
+                </div>
+              </div>
+              <div>
+                <label class="block font-label-sm text-on-surface-variant mb-1">Category</label>
+                <select name="category" class="w-full rounded-lg border-outline-variant focus:border-secondary focus:ring-secondary/20 bg-surface-container-lowest">
+                  <option>Design</option><option>Threads</option><option>Paper</option><option>Spare parts</option><option>Services charge</option><option>Others</option>
+                </select>
+              </div>
+              <p data-expense-error class="text-error font-label-md"></p>
+              <div class="flex gap-4 pt-4">
+                <button class="flex-1 bg-secondary text-on-secondary py-3 rounded-lg font-label-md hover:opacity-90 transition-all" type="submit">Save Expense</button>
+                <button data-expense-clear class="px-6 border border-outline-variant text-on-surface py-3 rounded-lg font-label-md hover:bg-surface-container transition-all" type="reset">Clear</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <section class="grid grid-cols-1 lg:grid-cols-2 gap-gutter">
+        <div class="bg-white p-stack-md rounded-2xl border border-outline-variant">
+          <div class="flex justify-between items-center mb-8"><h4 class="font-headline-md text-headline-md text-primary">Expense Trend</h4><span class="text-label-sm text-on-surface-variant">Last 6 Months</span></div>
+          <div data-expense-trend class="h-64 flex items-end justify-between gap-2 px-2"></div>
+          <div data-expense-trend-labels class="flex justify-between mt-4 px-2 text-label-sm text-on-surface-variant"></div>
+        </div>
+        <div class="bg-white p-stack-md rounded-2xl border border-outline-variant">
+          <div class="flex justify-between items-center mb-8"><h4 class="font-headline-md text-headline-md text-primary">Category Breakdown</h4></div>
+          <div data-expense-categories class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <section class="bg-white rounded-2xl luxury-shadow border border-outline-variant overflow-hidden">
+        <div class="p-stack-md border-b border-outline-variant flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <h4 class="font-headline-md text-headline-md text-primary">Transaction Ledger</h4>
+          <div class="flex flex-wrap items-center gap-3">
+            <select data-expense-category-filter class="px-4 py-2 bg-surface-container-low border-outline-variant rounded-lg text-label-md focus:ring-0">
+              <option>Design</option><option>Threads</option><option>Paper</option><option>Spare parts</option><option>Services charge</option><option>Others</option>
+            </select>
+            <button data-expense-export class="flex items-center gap-2 px-4 py-2 border border-outline-variant rounded-lg text-label-md hover:bg-surface-container transition-colors"><span class="material-symbols-outlined text-[18px]">file_download</span>Export</button>
+          </div>
+        </div>
+        <div class="overflow-x-auto no-scrollbar">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-surface-container-low">
+              <tr>
+                <th class="px-6 py-4 font-label-sm text-primary uppercase tracking-wider border-b border-outline-variant">Expense Name</th>
+                <th class="px-6 py-4 font-label-sm text-primary uppercase tracking-wider border-b border-outline-variant">Category</th>
+                <th class="px-6 py-4 font-label-sm text-primary uppercase tracking-wider border-b border-outline-variant">Date</th>
+                <th class="px-6 py-4 font-label-sm text-primary uppercase tracking-wider border-b border-outline-variant">Cost</th>
+                <th class="px-6 py-4 font-label-sm text-primary uppercase tracking-wider border-b border-outline-variant text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody data-expense-table class="divide-y divide-outline-variant">
+              <tr><td colspan="5" class="px-6 py-8 text-center text-on-surface-variant">Loading expenses...</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="p-6 border-t border-outline-variant flex justify-between items-center bg-surface-container-low">
+          <p data-expense-range class="text-label-sm text-on-surface-variant">0 entries</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../assets/expenses.js"></script>
+  <script src="../assets/premium-motion.js"></script>
+  <script src="../assets/auth-nav.js"></script>
+</body>
+</html>
